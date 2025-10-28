@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>밤샘 기록 & 수면 부채 트래커 💤</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>밤샘 기록 & 수면 부채 트래커 💤</h1>
+        <div id="totalDebt" class="total-debt"><span class="icon">💤</span><span class="label">현재 수면 부채</span><span class="value">0시간 0분</span></div>
+        <p id="praise" class="praise">내일 크리틱에서 꼭 칭찬받길 바라요. 오늘의 선택이 내일의 빛이 됩니다.</p>
+        <p class="quip">오늘도 버티는 당신, 하지만 이건 과학적으로 빚입니다.</p>
+        <div id="comfort" class="comfort">야작하느라 고생했어요. 눈이 감기면, 침대가 당신 편.</div>
+    </header>
+
+    <main class="container">
+        <section class="card input-card">
+            <h2>기록 입력</h2>
+            <form id="recordForm" autocomplete="off">
+                <div class="grid">
+                    <label>
+                        <span>시작 (날짜·시간)</span>
+                        <input type="datetime-local" id="startDateTime" required>
+                    </label>
+                    <label>
+                        <span>종료 (날짜·시간)</span>
+                        <input type="datetime-local" id="endDateTime" required>
+                    </label>
+                    <label>
+                        <span>효율</span>
+                        <input type="range" id="efficiency" min="1" max="10" value="7">
+                        <output id="efficiencyOutput">7/10</output>
+                    </label>
+                    <label>
+                        <span>느낌</span>
+                        <select id="feeling">
+                            <option>😫 아주 나쁨</option>
+                            <option>🙁 나쁨</option>
+                            <option selected>😐 보통</option>
+                            <option>🙂 좋음</option>
+                            <option>😄 아주 좋음</option>
+                        </select>
+                    </label>
+                    <div class="actions">
+                        <button type="submit" class="primary">기록하기</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="toolbar">
+            <label>
+                정렬
+                <select id="sortBy">
+                    <option value="date_asc" selected>날짜 오름차순</option>
+                    <option value="efficiency_desc">효율 높은 순</option>
+                    <option value="debt_desc">수면 부채 높은 순</option>
+                </select>
+            </label>
+            <button id="exportCsv" class="ghost">CSV 내보내기</button>
+            <button id="clearAll" class="danger">전체 삭제</button>
+        </section>
+
+        <section id="records" class="list"></section>
+
+        <template id="recordItemTpl">
+            <article class="card item">
+                <div class="debt-bar"><span></span></div>
+                <div class="item-row top">
+                    <div class="date"></div>
+                    <div class="feeling chip"></div>
+                </div>
+                <div class="item-row meta">
+                    <div class="time"></div>
+                    <div class="eff"></div>
+                </div>
+                <div class="item-row debt chip"></div>
+            </article>
+        </template>
+    </main>
+
+    <footer class="footer">⚠ 수면 부채가 50시간을 넘으면 과감히 휴식하세요. 알람은 양보합니다.</footer>
+
+    <script src="./app.js"></script>
+    <script>
+        // 초기 값 UX: 시작/종료 기본값 제안
+        (function(){
+            const now = new Date();
+            const start = new Date(now.getTime() - 6 * 60 * 60 * 1000);
+            const pad = (n) => String(n).padStart(2, '0');
+            const toLocal = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            const sEl = document.getElementById('startDateTime');
+            const eEl = document.getElementById('endDateTime');
+            if (sEl && !sEl.value) sEl.value = toLocal(start);
+            if (eEl && !eEl.value) eEl.value = toLocal(now);
+        })();
+    </script>
+</body>
+<!-- 작성자: 가을 | 최종 수정: 2025-10-28 -->
+</html>
+
+
